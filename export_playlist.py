@@ -63,8 +63,12 @@ def write_workbook(rows: list[tuple[str, str, float]], path: Path) -> None:
     for cell in ws[1]:
         cell.font = Font(bold=True)
 
+    link_font = Font(color="0563C1", underline="single")
     for singer_song, link, length_days in rows:
         ws.append((singer_song, link, length_days))
+        link_cell = ws.cell(row=ws.max_row, column=2)
+        link_cell.hyperlink = link
+        link_cell.font = link_font
 
     # [mm]:ss = elapsed minutes, no rollover at 60 — safe for SUM.
     for cell in ws["C"][1:]:
